@@ -66,10 +66,40 @@ export function Lightbox({ images, index, onIndexChange, onClose }: Props) {
                         src={img.src}
                         alt={img.alt}
                         draggable={false}
-                        className="max-h-[70dvh] max-w-full object-contain"
+                        className="max-h-[65dvh] max-w-full object-contain"
                     />
-                    <figcaption className="max-w-prose text-center text-sm text-muted">
-                        {img.caption}
+                    <figcaption className="flex max-w-prose flex-col items-center gap-3 text-center">
+                        <span className="text-sm text-muted">{img.caption}</span>
+
+                        {img.tags && img.tags.length > 0 && (
+                            <ul className="flex flex-wrap justify-center gap-2">
+                                {img.tags.map((tag) => (
+                                    <li
+                                        key={tag}
+                                        className="hairline-border rounded-full px-3 py-1 font-mono text-xs text-accent"
+                                    >
+                                        {tag}
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+
+                        {img.links && img.links.length > 0 && (
+                            <div className="flex flex-wrap justify-center gap-4">
+                                {img.links.map((link) => (
+                                    <a
+                                        key={link.href}
+                                        href={link.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onPointerDown={(e) => e.stopPropagation()}
+                                        className="font-mono text-xs uppercase tracking-wider text-text underline-offset-4 hover:text-accent hover:underline"
+                                    >
+                                        {link.label} ↗
+                                    </a>
+                                ))}
+                            </div>
+                        )}
                     </figcaption>
                 </figure>
 
