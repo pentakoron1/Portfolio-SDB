@@ -11,20 +11,30 @@ export function ProjectCard({ project }: { project: Project }) {
     return (
         <article className="border-b border-border py-14 last:border-b-0">
             {m?.type === 'banner' && (
+                <figure className="mb-8">
                 <div className="mb-8 aspect-[3/1] overflow-hidden">
                     <ProjectMediaView media={m} />
                 </div>
+                {m.caption && (
+                <figcaption className="mt-2 font-mono text-xs text-muted">{m.caption}</figcaption>
+                )}
+            </figure>
             )}
 
             <div className="relative md:min-h-105">
                 {hasSide && (
-                    <div
-                        className={`mb-8 h-72 overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto md:w-1/2 ${
-                            m.type === 'model' ? 'cursor-grab active:cursor-grabbing' : ''
-                        }`}
-                    >
-                        <ProjectMediaView media={m} />
-                    </div>
+                    <figure className="mb-8 flex h-72 flex-col md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto md:w-1/2">
+                        <div
+                            className={`min-h-0 flex-1 overflow-hidden ${
+                                m.type === 'model' ? 'cursor-grab active:cursor-grabbing' : ''
+                            }`}
+                        >
+                            <ProjectMediaView media={m} />
+                        </div>
+                        {m.caption && (
+                            <figcaption className="mt-2 font-mono text-xs text-muted">{m.caption}</figcaption>
+                        )}
+                    </figure>
                 )}
 
                 <div className={`relative z-10 max-w-prose space-y-4 ${hasSide ? 'md:max-w-[45%]' : ''}`}>
