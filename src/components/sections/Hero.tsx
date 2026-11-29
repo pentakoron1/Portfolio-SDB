@@ -29,7 +29,7 @@ export function Hero() {
                         <a
                             key={s.href}
                             href={s.href}
-                            className="rounded-full border border-white/20 bg-white/10 px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-text backdrop-blur-md backdrop-brightness-90 transition hover:border-accent/60 hover:bg-white/20 hover:text-accent"
+                            className="rounded-full border border-white/20 bg-white/10 px-4 py-2 font-mono text-xs uppercase text-text backdrop-blur-md backdrop-brightness-90 transition hover:border-accent/60 hover:bg-white/20 hover:text-accent"
                         >
                             Jump to {s.label}
                         </a>
